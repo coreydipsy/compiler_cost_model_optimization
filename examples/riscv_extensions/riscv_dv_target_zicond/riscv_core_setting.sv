@@ -1,16 +1,6 @@
 //-----------------------------------------------------------------------------
-// VEXT custom riscv-dv target: rv64gc + RATIFIED Zba/Zbb/Zbc/Zbs + Zicond.
-//
-// Same as the base vext target, plus the RV64X custom group enabled (our core is
-// 64-bit) so the Zicond instructions (czero.eqz/czero.nez, defined in isa/custom/)
-// are mixed into the random arithmetic stream. RV64X is ONLY enabled here, not in
-// the shared base target: czero must not be generated for extensions whose -march
-// lacks _zicond (gcc would reject it) or whose DUT doesn't implement it.
-//
-// No shipped riscv-dv target enables the ratified Zb* groups (rv64imcb uses the
-// draft RV64B, which our gcc/Spike reject). Machine-mode only, no VM, and
-// aligned-only memory access (BOOM traps on misaligned; Spike doesn't — a known
-// non-bug divergence we must not generate). Passed via run.py --custom_target.
+// riscv-dv target: rv64gc + Zicond. riscv-dv has no Zicond support, so czero.eqz
+// and czero.nez are defined as RV64X custom instructions (isa/custom/).
 //-----------------------------------------------------------------------------
 
 // XLEN
@@ -25,17 +15,13 @@ privileged_mode_t supported_privileged_mode[] = {MACHINE_MODE};
 // Unsupported instructions
 riscv_instr_name_t unsupported_instr[];
 
-// ISA supported by the processor
+// ISA supported by the processor: rv64gc base + the RV64X custom Zicond group.
 riscv_instr_group_t supported_isa[$] = {RV32I, RV32M, RV64I, RV64M, RV32C, RV64C,
                                         RV32A, RV64A, RV32F, RV64F, RV32D, RV64D,
-                                        RV32ZBA, RV32ZBB, RV32ZBC, RV32ZBS,
-                                        RV64ZBA, RV64ZBB, RV64ZBC, RV64ZBS,
                                         RV64X};   // Zicond czero.eqz/czero.nez (isa/custom/)
 
-// Interrupt mode support. DIRECT only: in VECTORED mode rocket/BOOM legalizes
-// the mtvec base to 256-byte alignment (WARL, spec-legal) while spike keeps it
-// exact — trap entries then differ on the first trap with no DUT bug. We
-// inject no interrupts, so vectored tables add no coverage.
+// DIRECT only: VECTORED mtvec-base alignment differs between BOOM and spike, and
+// no interrupts are injected anyway.
 mtvec_mode_t supported_interrupt_mode[$] = {DIRECT};
 
 // The number of interrupt vectors to be generated, only used if VECTORED
@@ -57,7 +43,7 @@ bit support_umode_trap = 0;
 // Support sfence.vma instruction (no VM here)
 bit support_sfence = 0;
 
-// Support unaligned load/store — OFF: BOOM traps, Spike executes -> divergence
+// Off: BOOM traps on misaligned access, spike executes it.
 bit support_unaligned_load_store = 1'b0;
 
 // GPR setting
