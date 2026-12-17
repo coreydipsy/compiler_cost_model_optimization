@@ -16,7 +16,7 @@
     "candidate_patch_path": "examples/rocket_cost_model/candidates/saturn-direct-strided-shorttrip-request-v1/shorttrip-request-v1.patch",
     "candidate_patch_sha256": "5c19087cfcc3fc094dca76cc2b5ffd3cb2e803f04cb2cca66bdf8f7a7713e3f9",
     "local_validation_path": "examples/rocket_cost_model/hardware_review/characterization/shorttrip-request-v1-integrated-local-validation-20261205.json",
-    "local_validation_sha256": "236242180a0cae3e6fdf9cbc387517d382dce16934d350361c61ce662b3823d7",
+    "local_validation_sha256": "5630095117dca3021f3ec871f536a97a85fddfd54e58b8bc0efc73b1698608f2",
     "proposal_id": "saturn-proposal-20261205t231845z-0b6f835a",
     "proposal_sha256": "ea64ea76ab074a454cf1518db0f5d220aae8752bb9a711c0b1bc4215ea312843",
     "controller": "CHIA proposer; integrated candidate built by coordinator from this proposal"

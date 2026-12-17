@@ -19,8 +19,8 @@ hardware target.
   `1b306039ac49f8ad91ca71d3de3150a3c9fa792a`; `git apply --check` passed and all
   13 source postimage hashes matched the manifest. `git apply` prints inherited
   whitespace warnings; the frozen source was not reformatted.
-- Reconstructed the archived scratch branch from common base
-  `5b023ff21179a8ea5e6bd639cc58653fddd513f3`, replayed the five preserved
+- Reconstructed the archived scratch branch from the sanitized common base
+  `4f32f0146f2f759e2c654d7adb7d2fc4e53e453a`, replayed the five preserved
   commits and uncommitted patch, and verified 17 changed tracked files
   byte-for-byte against the scratch worktree.
 - Comprehensive V2 profile tests: 19 passed.
@@ -59,3 +59,37 @@ Matplotlib; it was installed in this environment. Full FireSim reproduction
 needs authorized private manager/worker/platform configuration that is not
 stored in Git. See the [reproduction guide](SATURN_REPRODUCTION_GUIDE.md) and
 [preservation manifest](SATURN_PRESERVATION_MANIFEST.md).
+
+The personal-repository copy additionally rewrites reachable history to replace
+host-specific instance IDs, public IP literals, and private machine paths.
+Commit attribution and message sequence remain; commit hashes necessarily
+differ. The final result generator and raw CHIA hash manifest are revalidated
+after sanitization. Both archived I010 evidence bundles were retained with host IDs, paths, and IP literals redacted; their receipt hashes were updated and verified. Adapter tests passed (146), and no sensitive-pattern hits remained in either tarball. See [SATURN_PUBLICATION_REDACTIONS.md](SATURN_PUBLICATION_REDACTIONS.md).
+
+## Personal-repository publication validation
+
+The sanitized public tree was checked on 2026-12-17 before publication. The
+updated history retains 800 source commits in order and author/committer
+attribution; source commit IDs change because private worker IDs, IP literals,
+and personal filesystem roots were redacted. Public AGFI/AFI identities were
+checked to remain intact. The scratch patch archive now points at the sanitized
+common-base commit recorded in its manifest.
+
+- 146 generic-C FireSim adapter tests and 19 comprehensive V2 profile tests
+  passed.
+- The finalizer regenerated the committed CSV, chart, and summary: 21/22 valid,
+  10 improved, 10 neutral, one regression, one s122 exclusion; family-balanced
+  GM 1.331625x and case-weighted GM 1.454361x.
+- The i009 patch applied to a fresh GCC checkout at the pinned parent; all 13
+  postimage hashes and the patch SHA-256 matched. The frozen profile SHA-256
+  matched its published identity.
+- All 120 raw CHIA records, 27 local scripts, and seven scratch patch-series
+  files matched their regenerated manifests. Both retained I010 tarballs had
+  zero worker-ID, IP, private-path, or credential-pattern hits; receipt hashes
+  matched the sanitized archive bytes.
+- 452 relative Markdown links across the root entry point and linked technical
+  documents resolved.
+
+The history scan found AWS-key-shaped and GitHub-token-shaped literals only in
+established bogus-authentication test fixtures; they are not credentials. No private key,
+manager endpoint, live worker address, or licensed SPEC input was included.

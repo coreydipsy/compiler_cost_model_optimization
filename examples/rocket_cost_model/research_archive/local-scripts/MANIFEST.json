@@ -24,18 +24,18 @@
     },
     {
       "path": "create_tsvc_s122_contract.py",
-      "bytes": 8086,
-      "sha256": "9307002055489db27d76996493a8cbc42c132d7cab066a2977fb8a015d6ba39a"
+      "bytes": 8158,
+      "sha256": "cadcb9ff0cfb3dabc5aca70b52bd0c29cd980ccbf78310e0ab1bb58a71fdd356"
     },
     {
       "path": "direct-strided-entry-holdout-v1-local-20261204-r7-sensitivity.py",
-      "bytes": 3370,
-      "sha256": "b3731bef1a0a36be939effc10aa161a82c2107869dbec8fb3107158c1f79a29a"
+      "bytes": 3449,
+      "sha256": "e34b4d857d6f6f776df3b986fc272e9e839b187c37799b0d174072beba6c37bd"
     },
     {
       "path": "direct-strided-entry-holdout-v1-local-20261204-r8-sensitivity.py",
-      "bytes": 3357,
-      "sha256": "c564317bbee0a2886735c35e6f0bfd517514fcda94b81a528e81e532810a49ef"
+      "bytes": 3436,
+      "sha256": "037a588c0069335dc5a0ff6e4eb390294a5da0e9fab5efeaa6c518f8a6be34dc"
     },
     {
       "path": "inspect-entry16-stage-ab3ca59.py",
@@ -54,33 +54,33 @@
     },
     {
       "path": "propose_cross_mechanism_round13.py",
-      "bytes": 5592,
-      "sha256": "cd4dd9ecbe569d60c0f2adddd0763e93cf33b7df65611dcafcb4d072616e7044"
+      "bytes": 5665,
+      "sha256": "fee0114b6d45ded7bf423aa16a952139633fff878b9dbd12924370e5ecbc7d47"
     },
     {
       "path": "propose_cross_mechanism_round14.py",
-      "bytes": 5599,
-      "sha256": "14ebb8826b034ee3e33a466207c7e9c47d1f9aa97b71bd6abe00ee4d594e893a"
+      "bytes": 5672,
+      "sha256": "ac7ca10a7b7f0c3cb62e003ea351bc9c3a041d933aa10f3c91e7272dd48f7993"
     },
     {
       "path": "propose_saturn_round25.py",
-      "bytes": 7172,
-      "sha256": "5c1aaec2474f40cf4f571f34efff28f99e5faa8e1e4e51aa22447f03fbff02b1"
+      "bytes": 7209,
+      "sha256": "314687330d6005217d942e6e329342167bb6ef444048641f1a5dd87dfd593dba"
     },
     {
       "path": "propose_segmented_round10.py",
-      "bytes": 4749,
-      "sha256": "d7e7a67f0b832083be36c0e2468d6866344e9b99162e59e742bfeea61519a1d9"
+      "bytes": 4777,
+      "sha256": "d1bf4c021b13f7fe22c27d998a57a5425aa58cc1c32c2229637b62390c762a2e"
     },
     {
       "path": "propose_segmented_round11.py",
-      "bytes": 5485,
-      "sha256": "20208cf0b075cf85664ee965d0f266d1e460e18702dcdf3ac17a3636f99f428a"
+      "bytes": 5513,
+      "sha256": "f08c27d26ff2f1f8e122c1f3131b7719beaed976f6f23082b51ce5ce74f5df45"
     },
     {
       "path": "propose_segmented_round12.py",
-      "bytes": 5596,
-      "sha256": "91d0db883be6431648675c3928ceea6e78b72edb6d518cf49f2f1f39fff82eb2"
+      "bytes": 5633,
+      "sha256": "9a64821ab2745f6fb622abdf15f9adcde07e3433e7b43895466769dd5cf313d8"
     },
     {
       "path": "run_batch_infrasetup.sh",
@@ -99,8 +99,8 @@
     },
     {
       "path": "s114-tail-sweep-build.sh",
-      "bytes": 1065,
-      "sha256": "49ee085ea9eaba2f6b76b65eb1e24383e8cc977960115f0983524217ae7a28ab"
+      "bytes": 1114,
+      "sha256": "ef21befee5e2a659b31997a111bf1f38b9bf1e89bf8f278aaf44bcddc8544568"
     },
     {
       "path": "segmented-memory-params.patch",

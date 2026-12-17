@@ -9,3 +9,6 @@ Worker SSH helpers that embedded a specific key path or target address were
 excluded. No SSH keys, worker configuration, private manager config, package
 tarballs or generated executables are included. The manifest lists preserved
 files and intentionally omitted worker-specific helpers.
+
+
+Public-copy note: selected scripts are redacted where they contained host-specific worker IDs or local paths. Treat the scripts as research artifacts; restore protected platform values before use. File hashes in the manifest bind the sanitized copies.

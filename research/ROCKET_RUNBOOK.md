@@ -1,3 +1,7 @@
+> **Public-copy notice:** The canonical runbook was sanitized for publication.
+> Worker IDs, addresses, and local paths are placeholders; restore current
+> values only from the authorized private platform configuration.
+
 # Rocket resume runbook
 
 ## Workspace and private artifacts

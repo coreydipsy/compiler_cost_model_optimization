@@ -149,8 +149,8 @@
     {
       "path": "chia-integrated-20261204/divrem-followup/sample003-validated-result.json",
       "archive_path": "raw-chia-outputs/chia-integrated-20261204/divrem-followup/sample003-validated-result.json",
-      "bytes": 197369,
-      "sha256": "9d4f129371ca1de14039f7e811d21116c854c595488aecbb14c06dd40d4d2b25"
+      "bytes": 197377,
+      "sha256": "6bcf20ff53a686b1c3a1aee612e510690fface6cf8dbf89424aad1b8fd668e9c"
     },
     {
       "path": "chia-integrated-20261204/divrem-followup/saturn-structural-proposals/saturn-proposal-20261204t073559z-f3ea9b6f.json",
@@ -203,8 +203,8 @@
     {
       "path": "chia-round9-vla-iv-screen-20261207/chia-round10-output.json",
       "archive_path": "raw-chia-outputs/chia-round9-vla-iv-screen-20261207/chia-round10-output.json",
-      "bytes": 8111,
-      "sha256": "93f908a815e9effd7d49e041de23e73c1346af402f6678c750f5322057415929"
+      "bytes": 8125,
+      "sha256": "6d2ca66d237ca150aad68178359e8b85276e160ee02a4b7d6d8dae6c3a958030"
     },
     {
       "path": "chia-round9-vla-iv-screen-20261207/chia-round11-stderr.txt",
@@ -215,8 +215,8 @@
     {
       "path": "chia-round9-vla-iv-screen-20261207/chia-round12-output.json",
       "archive_path": "raw-chia-outputs/chia-round9-vla-iv-screen-20261207/chia-round12-output.json",
-      "bytes": 8054,
-      "sha256": "45013c1f80c1e41ec217c05458e1d965bbc9be8459dad2674b88db5ceaed5900"
+      "bytes": 8068,
+      "sha256": "15cc9d1a700a46eb7bb607a53a947defdce937a884ed40304c99e08b9127ecb1"
     },
     {
       "path": "chia-round9-vla-iv-screen-20261207/chia-round13-stderr.txt",
@@ -233,14 +233,14 @@
     {
       "path": "chia-round9-vla-iv-screen-20261207/chia-round13-output.json",
       "archive_path": "raw-chia-outputs/chia-round9-vla-iv-screen-20261207/chia-round13-output.json",
-      "bytes": 8593,
-      "sha256": "92f2b4e1e8ec9232f7f20a5a0ed71353da9e37ab0773c2155650715f015c6b22"
+      "bytes": 8607,
+      "sha256": "6401c2c6993bcbd2b02dbf18d9e85d38ab8911d1bf70ac077fe392a78cd22e75"
     },
     {
       "path": "chia-round9-vla-iv-screen-20261207/chia-round11-output.json",
       "archive_path": "raw-chia-outputs/chia-round9-vla-iv-screen-20261207/chia-round11-output.json",
-      "bytes": 9743,
-      "sha256": "e35d563c150885b75dafaea3f97061cdec3da345695c5821fbba682d1dfd08c9"
+      "bytes": 9757,
+      "sha256": "dfe0aab05e6b1cf17125f835ec19de4f744e091bf0a023158246de9dedf1c444"
     },
     {
       "path": "chia-tsvc-cross-mechanism-20261205/saturn-structural-proposals/saturn-proposal-20261205t125558z-bbffa95f.json",
@@ -599,8 +599,8 @@
     {
       "path": "chia-cross-mechanism-round13-packet.json",
       "archive_path": "raw-chia-outputs/root-files/chia-cross-mechanism-round13-packet.json",
-      "bytes": 137885,
-      "sha256": "6a15919ca82ae4d61b561ff5201dc0c572c2717f47e5372cd9e69b72cc01a45d"
+      "bytes": 137903,
+      "sha256": "41d494bc3ef802a922527948ec5a18c0573cb4ea9585f4a93df6032d8e5f2160"
     },
     {
       "path": "chia-cross-mechanism-round13-record-candidate.json",
@@ -617,8 +617,8 @@
     {
       "path": "chia-cross-mechanism-round14-packet.json",
       "archive_path": "raw-chia-outputs/root-files/chia-cross-mechanism-round14-packet.json",
-      "bytes": 151527,
-      "sha256": "e1aab3d3eb1be500a3327fb4bd22dbc6611599b115fb81e62386c7cc707fe67a"
+      "bytes": 151545,
+      "sha256": "1f0e0a8514212e1dfe432b108d7b1f554c390b218b2c57d8bd80e6c71d4899c4"
     },
     {
       "path": "chia-cross-mechanism-round14-record-candidate.json",
@@ -653,8 +653,8 @@
     {
       "path": "chia-round8-events.jsonl",
       "archive_path": "raw-chia-outputs/root-files/chia-round8-events.jsonl",
-      "bytes": 64706,
-      "sha256": "f50ffb6c73ac60e00dcdd8e56b20d4c6148e4c5d9b59a4c7f0356d1e80ba15f6"
+      "bytes": 64720,
+      "sha256": "7b5cfaf85a66b8688012b1e8a82920a70ded34b4b9cbe29765da8813ac99455c"
     },
     {
       "path": "chia-round8-request.txt",
@@ -665,8 +665,8 @@
     {
       "path": "chia-round9-reduction-slp-events.jsonl",
       "archive_path": "raw-chia-outputs/root-files/chia-round9-reduction-slp-events.jsonl",
-      "bytes": 5145,
-      "sha256": "6a9dd2c466b23232efb9673c98e874434742aaa4d109c33de82b4b42b2cc3951"
+      "bytes": 5173,
+      "sha256": "bf69c5f93c06e8af9867540c7c2e3fe22df54ebf06ecf13f922faa9d258f4caa"
     },
     {
       "path": "chia-round9-reduction-slp-request.txt",
@@ -683,8 +683,8 @@
     {
       "path": "chia-segment-round10-output.json",
       "archive_path": "raw-chia-outputs/root-files/chia-segment-round10-output.json",
-      "bytes": 8400,
-      "sha256": "ff5a3c20789e0dd16c7907fb416e01da3b21c4de808f3738e461cf8679d40925"
+      "bytes": 8414,
+      "sha256": "21cc31a77e0311d339bd2b9e5f42d39286aa24f9cc8c6f1fa0e6005363398e8f"
     },
     {
       "path": "chia-segment-round10-stderr.txt",
@@ -695,8 +695,8 @@
     {
       "path": "chia-segment-round11-output.json",
       "archive_path": "raw-chia-outputs/root-files/chia-segment-round11-output.json",
-      "bytes": 9930,
-      "sha256": "d56eaecbd6fdaa6e8a4fa9025d44aa67533deea3d2555948625a39b8daff5d7a"
+      "bytes": 9944,
+      "sha256": "7a54899b6c8b86f28db5bd58d01f45c897d4a66d04722b54b382ea8349fa1c62"
     },
     {
       "path": "chia-segment-round11-stderr.txt",
@@ -713,14 +713,14 @@
     {
       "path": "chia-segment-round12-stderr.txt",
       "archive_path": "raw-chia-outputs/root-files/chia-segment-round12-stderr.txt",
-      "bytes": 1666,
-      "sha256": "c37ff90cc954b5012d0c762855da9590c6ebc79f02255b0325673e71cc559e36"
+      "bytes": 1703,
+      "sha256": "90ea4a398a4912161583c1c496305a07b31fb6c3b573fdadc8022e17ef607d96"
     },
     {
       "path": "chia-segment-round12-stderr2.txt",
       "archive_path": "raw-chia-outputs/root-files/chia-segment-round12-stderr2.txt",
-      "bytes": 1664,
-      "sha256": "5242ad6c37917621f79af1966224e20e3058646f4a336b43666292afa566a928"
+      "bytes": 1701,
+      "sha256": "2879c8fc98a009b2ee3908e37e863809f3737af766f577190f342f44dce19c47"
     }
   ]
 }

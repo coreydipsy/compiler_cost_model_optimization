@@ -6,10 +6,9 @@ not a patch to apply on top of the current canonical branch: that branch has
 advanced independently and these same files now have different content.
 
 To reconstruct the scratch branch in a disposable clone of this repository,
-checkout the common base commit `5b023ff21179a8ea5e6bd639cc58653fddd513f3`,
+checkout the sanitized common base commit `4f32f0146f2f759e2c654d7adb7d2fc4e53e453a`,
 apply the numbered messages in `commits/` with `git am` in lexical order, then
-apply `uncommitted-tracked-changes.patch`. The archive manifest records exact
-base, branch head and patch hashes. Review before using or merging; later
+apply `uncommitted-tracked-changes.patch`. The patches and manifests are publication-redacted (worker IDs and local machine paths are replaced); their hashes bind the sanitized bytes. The archive manifest records the sanitized base, original scratch branch-head provenance, and patch hashes. Review before using or merging; later
 canonical commits may already contain, supersede or correct some material.
 
 This records the research sequence without overwriting newer canonical files.

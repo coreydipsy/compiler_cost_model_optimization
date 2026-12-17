@@ -277,7 +277,7 @@ def bind_native_manager_firesim_root(source: str, firesim_dir: str) -> str:
     an unfamiliar adapter fails before a stage directory is created. In the
     production path, verify_platform also requires the locked adapter hash.
     """
-    root_line = 'FIRESIM_DIR = "/home/ray/firesim"'
+    root_line = 'FIRESIM_DIR = "/authorized/guest/home/firesim"'
     deploy_line = 'DEPLOY_DIR = f"{FIRESIM_DIR}/deploy"'
     if source.count(root_line) == 1 and source.count(deploy_line) == 1:
         return source.replace(root_line, "FIRESIM_DIR = " + repr(firesim_dir))
@@ -1485,7 +1485,7 @@ def collect_tracerv_capture(stage: Path, destination: Path) -> dict:
         raise ValueError("trace filename differs from the fixed single-core contract")
     remote_program = (
         "import os,stat,sys; from pathlib import Path; "
-        "p=Path('/home/ubuntu/sim_slot_0/TRACEFILE-C0'); s=p.lstat(); "
+        "p=Path('/authorized/worker/home/sim_slot_0/TRACEFILE-C0'); s=p.lstat(); "
         "(_ for _ in ()).throw(RuntimeError('trace file is not regular')) "
         "if not stat.S_ISREG(s.st_mode) else None; "
         "(_ for _ in ()).throw(RuntimeError('trace file exceeds fixed size limit')) "
@@ -1500,7 +1500,7 @@ def collect_tracerv_capture(stage: Path, destination: Path) -> dict:
                      + shlex.quote(remote_program) + " "
                      + shlex.quote(str(started["started_at"])) + " "
                      + shlex.quote(str(completion["finished_at"])))
-    remote = "flock -n /home/ubuntu/rocket-runtime.lock sh -c " + shlex.quote(worker_script)
+    remote = "flock -n /authorized/worker/home/rocket-runtime.lock sh -c " + shlex.quote(worker_script)
     with destination.open("xb") as output:
         try:
             subprocess.run(_ssh_args(site) + [remote], stdout=output, stderr=subprocess.PIPE,
@@ -2363,7 +2363,7 @@ def generic_guard(directory: Path, task: str):
     if (out / (task + ".started.json")).exists():
         raise ValueError("generic native task already attempted; prepare a fresh stage")
     ssh = _ssh_args(site)
-    lease = subprocess.Popen(ssh + ["flock -n /home/ubuntu/rocket-runtime.lock -c 'echo SATURN_GENERIC_C_LEASE; cat >/dev/null'"],
+    lease = subprocess.Popen(ssh + ["flock -n /authorized/worker/home/rocket-runtime.lock -c 'echo SATURN_GENERIC_C_LEASE; cat >/dev/null'"],
                              stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
     try:
         if lease.stdout.readline().strip() != "SATURN_GENERIC_C_LEASE":
@@ -2605,6 +2605,22 @@ def _file_hashes(root: Path) -> dict[str, str]:
     return {name: sha256(root / name) for name in sorted(regular_tree(root))}
 
 
+def configured_saturn_worker_ids() -> set[str]:
+    """Load the accepted worker IDs from private operator configuration.
+
+    The public archive intentionally contains no live FireSim instance IDs.
+    An empty or malformed allowlist fails closed; deployments must provide the
+    exact, currently authorized IDs through SATURN_ALLOWED_WORKER_IDS.
+    """
+    values = {item.strip() for item in
+              os.environ.get("SATURN_ALLOWED_WORKER_IDS", "").split(",")
+              if item.strip()}
+    if not values or any(not re.fullmatch(r"i-[0-9a-f]{8,17}", item)
+                         for item in values):
+        raise ValueError("SATURN_ALLOWED_WORKER_IDS must list authorized EC2 instance IDs")
+    return values
+
+
 def stage(bundle: Path, platform_path: Path, output: Path, sample: int = 0,
           progress_interval_seconds: int = 0,
           image_build_mode: str = "marshal-inherited",
@@ -2630,7 +2646,7 @@ def stage(bundle: Path, platform_path: Path, output: Path, sample: int = 0,
         manifest["workload_id"], prior_names=prior_generated_workloads)
     site = verify_platform(platform_path, allowed_workload=stage_allowlist)
     if (site["artifacts"]["driver"]["sha256"] != DRIVER_SHA
-            or site["worker_id"] not in {"REDACTED_WORKER_INSTANCE_ID", "REDACTED_WORKER_INSTANCE_ID"}):
+            or site["worker_id"] not in configured_saturn_worker_ids()):
         raise ValueError("platform is outside the accepted two-worker Saturn lane")
     firesim_dir = str(Path(site["chipyard_root"]).resolve() / "sims/firesim")
     adapter = Path(site["artifacts"]["native_manager_adapter"]["path"]).read_text()
@@ -2722,7 +2738,7 @@ def stage(bundle: Path, platform_path: Path, output: Path, sample: int = 0,
     replacements = {
         "'config_runtime_saturn_gate.yaml'": repr(str((output / "config_runtime.yaml").resolve())),
         "'config_hwdb.yaml'": repr(str((output / "config_hwdb.yaml").resolve())),
-        "system_known_hosts='/home/ubuntu/.ssh/known_hosts'":
+        "system_known_hosts='/authorized/worker/home/.ssh/known_hosts'":
             "system_known_hosts=" + repr(str(Path(site["known_hosts"]).resolve())),
     }
     for old, new in replacements.items():

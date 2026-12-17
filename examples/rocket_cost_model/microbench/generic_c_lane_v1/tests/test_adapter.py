@@ -2,6 +2,7 @@ import csv
 import hashlib
 import io
 import json
+import os
 import tempfile
 import time
 import unittest
@@ -13,10 +14,32 @@ from examples.rocket_cost_model.microbench.generic_c_lane_v1 import (
 
 
 class GenericCLaneTests(unittest.TestCase):
+    def setUp(self):
+        self._previous_worker_ids = os.environ.get("SATURN_ALLOWED_WORKER_IDS")
+        os.environ["SATURN_ALLOWED_WORKER_IDS"] = (
+            "i-00000000000000001,i-00000000000000002")
+
+    def tearDown(self):
+        if self._previous_worker_ids is None:
+            os.environ.pop("SATURN_ALLOWED_WORKER_IDS", None)
+        else:
+            os.environ["SATURN_ALLOWED_WORKER_IDS"] = self._previous_worker_ids
+
+    def test_worker_allowlist_is_required_and_validated(self):
+        self.assertEqual(adapter.configured_saturn_worker_ids(), {
+            "i-00000000000000001", "i-00000000000000002"})
+        with mock.patch.dict(os.environ, {"SATURN_ALLOWED_WORKER_IDS": ""}):
+            with self.assertRaisesRegex(ValueError, "SATURN_ALLOWED_WORKER_IDS"):
+                adapter.configured_saturn_worker_ids()
+        with mock.patch.dict(os.environ, {
+                "SATURN_ALLOWED_WORKER_IDS": "i-00000000000000001,not-an-instance"}):
+            with self.assertRaisesRegex(ValueError, "SATURN_ALLOWED_WORKER_IDS"):
+                adapter.configured_saturn_worker_ids()
+
     def test_completed_cleanup_request_is_bound_to_exact_generic_image(self):
         plan = {"name": "saturn-generic-c-" + "a" * 24,
-                "worker_id": "REDACTED_WORKER_INSTANCE_ID",
-                "identity": {"worker_id": "REDACTED_WORKER_INSTANCE_ID",
+                "worker_id": "i-00000000000000001",
+                "identity": {"worker_id": "i-00000000000000001",
                              "agfi": adapter.AGFI,
                              "driver_sha256": adapter.DRIVER_SHA}}
         image = {"rootfs": "/private/stage/image.img", "rootfs_sha256": "b" * 64}
@@ -50,7 +73,7 @@ class GenericCLaneTests(unittest.TestCase):
     def test_completed_cleanup_requires_bound_task_completions_and_idle_postflight(self):
         with tempfile.TemporaryDirectory() as directory:
             stage = Path(directory)
-            plan = {"image_id": "a" * 64, "worker_id": "REDACTED_WORKER_INSTANCE_ID"}
+            plan = {"image_id": "a" * 64, "worker_id": "i-00000000000000001"}
             image = {"image_id": plan["image_id"]}
             (stage / "plan.json").write_text(json.dumps(plan))
             (stage / "image-receipt.json").write_text(json.dumps(image))
@@ -78,7 +101,7 @@ class GenericCLaneTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             stage = Path(directory)
             plan = {"name": "saturn-generic-c-" + "a" * 24,
-                    "image_id": "a" * 64, "worker_id": "REDACTED_WORKER_INSTANCE_ID"}
+                    "image_id": "a" * 64, "worker_id": "i-00000000000000001"}
             image = {}
             (stage / "guest-failure-evidence").mkdir()
             uart = b"Kernel panic - not syncing: Fatal exception\n"
@@ -696,10 +719,10 @@ class GenericCLaneTests(unittest.TestCase):
             bundle_tar.write_bytes(b"driver bundle")
             manager_adapter.write_text(
                 "'config_runtime_saturn_gate.yaml'\n'config_hwdb.yaml'\n"
-                'FIRESIM_DIR = "/home/ray/firesim"\n'
+                'FIRESIM_DIR = "/authorized/guest/home/firesim"\n'
                 'DEPLOY_DIR = f"{FIRESIM_DIR}/deploy"\n'
-                "system_known_hosts='/home/ubuntu/.ssh/known_hosts'\n")
-            site = {"worker_id": "REDACTED_WORKER_INSTANCE_ID", "chipyard_root": str(chipyard),
+                "system_known_hosts='/authorized/worker/home/.ssh/known_hosts'\n")
+            site = {"worker_id": "i-00000000000000001", "chipyard_root": str(chipyard),
                     "worker_ip": "192.0.2.10", "known_hosts": str(root / "known_hosts"),
                     "artifacts": {
                         "driver": {"sha256": adapter.DRIVER_SHA},
@@ -736,14 +759,14 @@ class GenericCLaneTests(unittest.TestCase):
                     adapter.verify_stage(root / "stage")
 
     def test_native_manager_firesim_root_binding_is_exact_and_fail_closed(self):
-        source = ('FIRESIM_DIR = "/home/ray/firesim"\n'
+        source = ('FIRESIM_DIR = "/authorized/guest/home/firesim"\n'
                   'DEPLOY_DIR = f"{FIRESIM_DIR}/deploy"\n')
         bound = adapter.bind_native_manager_firesim_root(
             source, "/pinned/chipyard/sims/firesim")
         self.assertIn('FIRESIM_DIR = \'/pinned/chipyard/sims/firesim\'', bound)
         self.assertIn('DEPLOY_DIR = f"{FIRESIM_DIR}/deploy"', bound)
-        for unexpected in (source.replace("/home/ray/firesim", "/other/root"),
-                           source + 'FIRESIM_DIR = "/home/ray/firesim"\n',
+        for unexpected in (source.replace("/authorized/guest/home/firesim", "/other/root"),
+                           source + 'FIRESIM_DIR = "/authorized/guest/home/firesim"\n',
                            source.replace('DEPLOY_DIR = f"{FIRESIM_DIR}/deploy"', "")):
             with self.assertRaisesRegex(ValueError, "FireSim root layout changed"):
                 adapter.bind_native_manager_firesim_root(
@@ -1244,10 +1267,10 @@ class GenericCLaneTests(unittest.TestCase):
             manager_adapter = root / "native-adapter.py"
             manager_adapter.write_text(
                 "'config_runtime_saturn_gate.yaml'\n'config_hwdb.yaml'\n"
-                'FIRESIM_DIR = "/home/ray/firesim"\n'
+                'FIRESIM_DIR = "/authorized/guest/home/firesim"\n'
                 'DEPLOY_DIR = f"{FIRESIM_DIR}/deploy"\n'
-                "system_known_hosts='/home/ubuntu/.ssh/known_hosts'\n")
-            site = {"worker_id": "REDACTED_WORKER_INSTANCE_ID", "chipyard_root": str(chipyard),
+                "system_known_hosts='/authorized/worker/home/.ssh/known_hosts'\n")
+            site = {"worker_id": "i-00000000000000001", "chipyard_root": str(chipyard),
                     "worker_ip": "192.0.2.10", "known_hosts": str(root / "known_hosts"),
                     "artifacts": {
                         "driver": {"sha256": adapter.DRIVER_SHA},
@@ -1283,7 +1306,7 @@ class GenericCLaneTests(unittest.TestCase):
             compile(source, str(wrapper), "exec")
             self.assertIn("sys.path.insert(0, " + repr(str(chia.resolve())) + ")", source)
             self.assertIn(str(chipyard.resolve() / "sims/firesim"), source)
-            self.assertNotIn("/home/ray/firesim", source)
+            self.assertNotIn("/authorized/guest/home/firesim", source)
             self.assertEqual(plan["firesim_dir"], str(chipyard.resolve() / "sims/firesim"))
             self.assertEqual(plan["chia_runtime_policy_path"], str(runtime_policy.resolve()))
             self.assertEqual(plan["chia_runtime_policy_sha256"], adapter.sha256(runtime_policy))
@@ -3286,10 +3309,10 @@ class GenericCLaneTests(unittest.TestCase):
             runtime_policy.write_text("# reviewed policy\n")
             native = root / "native-adapter.py"
             native.write_text("'config_runtime_saturn_gate.yaml'\n'config_hwdb.yaml'\n"
-                              'FIRESIM_DIR = "/home/ray/firesim"\n'
+                              'FIRESIM_DIR = "/authorized/guest/home/firesim"\n'
                               'DEPLOY_DIR = f"{FIRESIM_DIR}/deploy"\n'
-                              "system_known_hosts='/home/ubuntu/.ssh/known_hosts'\n")
-            site = {"worker_id": "REDACTED_WORKER_INSTANCE_ID", "chipyard_root": str(chipyard),
+                              "system_known_hosts='/authorized/worker/home/.ssh/known_hosts'\n")
+            site = {"worker_id": "i-00000000000000001", "chipyard_root": str(chipyard),
                     "worker_ip": "192.0.2.10", "known_hosts": str(root / "known_hosts"),
                     "artifacts": {"driver": {"sha256": adapter.DRIVER_SHA},
                                   "base_bootbinary": {"path": str(boot),
@@ -3888,7 +3911,7 @@ class GenericCLaneTests(unittest.TestCase):
             root = Path(temp)
             stage = root / "stage"
             stage.mkdir()
-            worker = "REDACTED_WORKER_INSTANCE_ID"
+            worker = "i-00000000000000001"
             platform_sha = "b" * 64
             identity = {"workload_id": "memory-stride176-cycle-v1",
                         "platform_sha256": platform_sha, "sample": 0}
@@ -4103,10 +4126,10 @@ class GenericCLaneTests(unittest.TestCase):
             driver.write_bytes(b"driver archive")
             native = root / "native-adapter.py"
             native.write_text("'config_runtime_saturn_gate.yaml'\n'config_hwdb.yaml'\n"
-                              "system_known_hosts='/home/ubuntu/.ssh/known_hosts'\n"
-                              'FIRESIM_DIR = "/home/ray/firesim"\n'
+                              "system_known_hosts='/authorized/worker/home/.ssh/known_hosts'\n"
+                              'FIRESIM_DIR = "/authorized/guest/home/firesim"\n'
                               'DEPLOY_DIR = f"{FIRESIM_DIR}/deploy"\n')
-            site = {"worker_id": "REDACTED_WORKER_INSTANCE_ID", "chipyard_root": str(chipyard),
+            site = {"worker_id": "i-00000000000000001", "chipyard_root": str(chipyard),
                     "worker_ip": "192.0.2.10", "known_hosts": str(root / "known_hosts"),
                     "artifacts": {"driver": {"sha256": adapter.DRIVER_SHA},
                         "base_bootbinary": {"path": str(boot), "sha256": adapter.sha256(boot)},
@@ -4159,7 +4182,7 @@ class GenericCLaneTests(unittest.TestCase):
             private_dir.mkdir(mode=0o700)
 
             def fake_capture(command, **kwargs):
-                self.assertIn("flock -n /home/ubuntu/rocket-runtime.lock", command[-1])
+                self.assertIn("flock -n /authorized/worker/home/rocket-runtime.lock", command[-1])
                 self.assertIn("TRACEFILE-C0", command[-1])
                 self.assertNotIn("TRACEFILE*", command[-1])
                 kwargs["stdout"].write(trace_bytes)
@@ -4205,7 +4228,7 @@ class GenericCLaneTests(unittest.TestCase):
 
     def test_execution_validates_staged_plan_receipt_and_postflight(self):
         manifest = adapter.fixed_manifest("memory-stride176-cycle-v1")
-        worker = "REDACTED_WORKER_INSTANCE_ID"
+        worker = "i-00000000000000001"
         platform_sha = "b" * 64
         probe_sha = "a" * 64
         identity = {"schema": "saturn-generic-c-run-v1", "workload_id": manifest["workload_id"],

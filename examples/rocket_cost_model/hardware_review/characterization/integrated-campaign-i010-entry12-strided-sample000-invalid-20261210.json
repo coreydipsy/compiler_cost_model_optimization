@@ -8,7 +8,7 @@
   },
   "evidence_archive": {
     "path": "examples/rocket_cost_model/hardware_review/characterization/integrated-campaign-i010-entry12-strided-sample000-invalid-evidence-20261210.tar.gz",
-    "sha256": "8956f956308c7db1931f6fa152b2812f860a3d04e6fdf59d5e6b31bdb41db7f7"
+    "sha256": "e0c76e3ac87e1181646461bcb9227ab51e792488cf733bc90c4a9330df96a4bb"
   },
   "failure": {
     "classification": "guest-kernel-oops-before-workload-dispatch",

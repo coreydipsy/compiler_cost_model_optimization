@@ -2216,7 +2216,7 @@
   42.0 GB free and worker2 8.54 GB. These 300-second receipts are expired and
   authorize no task. Manager scan showed no active FireSim/FireMarshal task.
   Sanitized receipt summary:
-  [`worker preflight 08:07Z`](hardware_review/characterization/worker-readonly-preflight-20261206t0807z.json).
+  [`worker preflight 08:07Z`](hardware_review/characterization/chia-tie-falsification-20261206/worker-readonly-preflight-20261206t0807z.json).
 - Three independent subagent attempts remain unavailable because the local
   code-mode host is missing. The measurement and proposal reviews returned
   that blocker without inspecting or changing files. Main-agent analysis

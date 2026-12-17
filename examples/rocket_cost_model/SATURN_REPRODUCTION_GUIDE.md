@@ -5,8 +5,8 @@ This guide is written for a fresh checkout and does not assume access to the ori
 ## Quick start
 
 ```sh
-git clone --branch codex/saturn-cost-model-implementation https://github.com/tamzidrazzaque/chia_262.git chia-262
-cd chia-262
+git clone --branch main https://github.com/coreydipsy/compiler_cost_model_optimization.git saturn-research
+cd saturn-research
 git rev-parse HEAD
 python3 integrated-rocket-saturn-campaign-20261208/scripts/finalize_i009_evaluation.py
 ```
@@ -86,6 +86,12 @@ do not commit the filled files. Preserve the exact lease, worker ownership,
 manager preflight, hash checks and guarded cleanup procedure in
 [`SATURN_MANAGER_HANDOFF.md`](SATURN_MANAGER_HANDOFF.md).
 
+The generic C FireSim adapter reads its worker instance-ID allowlist from
+`SATURN_ALLOWED_WORKER_IDS` (comma-separated). The value is intentionally
+absent from Git. An unset or malformed allowlist fails closed; restore the
+currently authorized IDs from the protected platform configuration before any
+manager-side stage or dispatch.
+
 Install a matching RISC-V Linux user-mode QEMU package from the OS distribution
 or QEMU's official source, then record `qemu-riscv64-static --version` and set
 `QEMU_RISCV64` to its executable. The historical exact QEMU version is unknown.
@@ -147,11 +153,11 @@ The profile is `integrated-rocket-saturn-campaign-20261208/profiles/integrated-m
 The structural source is represented by `examples/rocket_cost_model/candidates/saturn-comprehensive-v2/i009-cumulative.patch`, SHA-256 `c8f29a8358cd72e2264389853043715ce52df047d6a306d8c7a6099454e57203`. It applies to pristine GCC commit `1b306039ac49f8ad91ca71d3de3150a3c9fa792a`. It was generated from the preserved final source snapshot and verified to reproduce all 13 modified source files by SHA-256, removing dependency on an implicit earlier patch stack.
 
 ```sh
+# Run from the saturn-research repository root.
 git clone https://github.com/gcc-mirror/gcc.git gcc-i009
-cd gcc-i009
-git checkout --detach 1b306039ac49f8ad91ca71d3de3150a3c9fa792a
-git apply --check ../chia-262/examples/rocket_cost_model/candidates/saturn-comprehensive-v2/i009-cumulative.patch
-git apply ../chia-262/examples/rocket_cost_model/candidates/saturn-comprehensive-v2/i009-cumulative.patch
+git -C gcc-i009 checkout --detach 1b306039ac49f8ad91ca71d3de3150a3c9fa792a
+git -C gcc-i009 apply --check examples/rocket_cost_model/candidates/saturn-comprehensive-v2/i009-cumulative.patch
+git -C gcc-i009 apply examples/rocket_cost_model/candidates/saturn-comprehensive-v2/i009-cumulative.patch
 ```
 
 Inherited whitespace diagnostics are present under `git diff --check`; do not reformat frozen source without creating a new compiler identity. Patch applicability and source postimage hashes are the integrity checks. The full configured build tree and binaries are not in Git; verified xgcc and cc1 hashes/version are recorded in `source-manifest-comprehensive-v2-experimental.json` and the final evaluation report. Rebuild out of tree with the project's RISC-V toolchain setup. Final measured flags were `-march=rv64gcv_zvbb_zvl256b -mabi=lp64d -mrvv-vector-bits=scalable -O3 -ffast-math -fno-lto`. The external stock compiler was GCC with Rocket tuning; exact binary SHA is in the result report. For profile rendering see `candidates/saturn-comprehensive-v2/profile.py`; for experiment preparation see `prepare_compiler.py` and the campaign README.
